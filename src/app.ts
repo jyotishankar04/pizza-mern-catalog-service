@@ -4,7 +4,9 @@ import { globalErrorHandler } from "./common/middlewares/globalErrorHandler";
 const app = express();
 
 app.get("/", (req: Request, res: Response) => {
-    res.send("Hello World!");
+    return res.json({
+        message: "Catalog Service is up and running",
+    });
 });
 
 app.use(globalErrorHandler);
