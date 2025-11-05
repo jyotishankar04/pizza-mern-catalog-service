@@ -16,5 +16,15 @@ router.post(
     canAccess(["admin"]),
     cateroryController.createCategory.bind(cateroryController),
 );
+router.get("/", cateroryController.getCategories.bind(cateroryController));
+
+router.get("/:id", cateroryController.getCategory.bind(cateroryController));
+
+router.patch(
+    "/:id",
+    authenticate as Handler,
+    canAccess(["admin"]),
+    cateroryController.update.bind(cateroryController),
+);
 
 export default router;
